@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Luana ♥</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+        :root {
+            --bg-0: #07070c;
+            --bg-1: #11111b;
+            --bg-2: #230713;
+            --card: rgba(17, 17, 27, 0.86);
+            --card-strong: rgba(10, 10, 18, 0.96);
+
+            --red: #ff2f5f;
+            --red-dark: #8f1432;
+            --pink: #ff7aa8;
+            --gold: #ffd166;
+            --cream: #fff3d7;
+            --text: #f3e8d5;
+            --muted: #c6b7a5;
+            --shadow: #2b0712;
+
+            --pixel-border: 4px;
+            --girlfriend-name: "Luana";
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--text);
+            font-family: 'VT323', monospace;
+            font-size: 24px;
+            background:
+                radial-gradient(circle at 20% 10%, rgba(255, 47, 95, 0.18), transparent 28%),
+                radial-gradient(circle at 90% 30%, rgba(255, 209, 102, 0.08), transparent 28%),
+                linear-gradient(135deg, var(--bg-0), var(--bg-1) 55%, var(--bg-2));
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.12;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 8px 8px;
+            animation: grid-drift 8s linear infinite;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                repeating-linear-gradient(
+                    to bottom,
+                    rgba(255,255,255,0.035) 0,
+                    rgba(255,255,255,0.035) 1px,
+                    transparent 1px,
+                    transparent 4px
+                );
+            mix-blend-mode: screen;
+            opacity: 0.45;
+        }
+
+        @keyframes grid-drift {
+            from { background-position: 0 0; }
+            to { background-position: 24px 24px; }
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 28px));
+            margin: 0 auto;
+            padding: 28px 0 48px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .pixel-font {
+            font-family: 'Press Start 2P', monospace;
+            letter-spacing: -1px;
+            line-height: 1.45;
+        }
+
+        .girlfriend-name::before {
+            content: var(--girlfriend-name);
+        }
+
+        /* ===== CORAÇÃO PIXEL ART ===== */
+        .pixel-heart {
+            --s: 5px;
+            --heart-color: var(--red);
+            --heart-shadow: var(--shadow);
+            width: calc(var(--s) * 7);
+            height: calc(var(--s) * 6);
+            display: inline-block;
+            position: relative;
+            image-rendering: pixelated;
+            vertical-align: -0.08em;
+            filter: drop-shadow(0 0 6px rgba(255, 47, 95, 0.45));
+        }
+
+        .pixel-heart::before,
+        .pixel-heart::after {
+            content: "";
+            position: absolute;
+            width: var(--s);
+            height: var(--s);
+            left: 0;
+            top: 0;
+            background: transparent;
+            box-shadow:
+                calc(var(--s) * 1) calc(var(--s) * 0) 0 var(--heart-color),
+                calc(var(--s) * 2) calc(var(--s) * 0) 0 var(--heart-color),
+                calc(var(--s) * 4) calc(var(--s) * 0) 0 var(--heart-color),
+                calc(var(--s) * 5) calc(var(--s) * 0) 0 var(--heart-color),
+
+                calc(var(--s) * 0) calc(var(--s) * 1) 0 var(--heart-color),
+                calc(var(--s) * 1) calc(var(--s) * 1) 0 var(--heart-color),
+                calc(var(--s) * 2) calc(var(--s) * 1) 0 var(--heart-color),
+                calc(var(--s) * 3) calc(var(--s) * 1) 0 var(--heart-color),
+                calc(var(--s) * 4) calc(var(--s) * 1) 0 var(--heart-color),
+                calc(var(--s) * 5) calc(var(--s) * 1) 0 var(--heart-color),
+                calc(var(--s) * 6) calc(var(--s) * 1) 0 var(--heart-color),
+
+                calc(var(--s) * 0) calc(var(--s) * 2) 0 var(--heart-color),
+                calc(var(--s) * 1) calc(var(--s) * 2) 0 var(--heart-color),
+                calc(var(--s) * 2) calc(var(--s) * 2) 0 var(--heart-color),
+                calc(var(--s) * 3) calc(var(--s) * 2) 0 var(--heart-color),
+                calc(var(--s) * 4) calc(var(--s) * 2) 0 var(--heart-color),
+                calc(var(--s) * 5) calc(var(--s) * 2) 0 var(--heart-color),
+                calc(var(--s) * 6) calc(var(--s) * 2) 0 var(--heart-color),
+
+                calc(var(--s) * 1) calc(var(--s) * 3) 0 var(--heart-color),
+                calc(var(--s) * 2) calc(var(--s) * 3) 0 var(--heart-color),
+                calc(var(--s) * 3) calc(var(--s) * 3) 0 var(--heart-color),
+                calc(var(--s) * 4) calc(var(--s) * 3) 0 var(--heart-color),
+                calc(var(--s) * 5) calc(var(--s) * 3) 0 var(--heart-color),
+
+                calc(var(--s) * 2) calc(var(--s) * 4) 0 var(--heart-color),
+                calc(var(--s) * 3) calc(var(--s) * 4) 0 var(--heart-color),
+                calc(var(--s) * 4) calc(var(--s) * 4) 0 var(--heart-color),
+
+                calc(var(--s) * 3) calc(var(--s) * 5) 0 var(--heart-color);
+        }
+
+        .pixel-heart::after {
+            transform: translate(calc(var(--s) * 0.55), calc(var(--s) * 0.55));
+            opacity: 0.7;
+            --heart-color: var(--heart-shadow);
+            z-index: -1;
+            filter: none;
+        }
+
+        .pixel-heart.big { --s: 8px; }
+        .pixel-heart.small { --s: 4px; }
+        .pixel-heart.gold { --heart-color: var(--gold); --heart-shadow: #5f3b05; }
+
+        .heart-beat {
+            animation: pixel-heartbeat 0.9s steps(2, end) infinite;
+        }
+
+        @keyframes pixel-heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.22); }
+        }
+
+        /* ===== LOADING ===== */
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: linear-gradient(135deg, #06060a, #160711);
+            display: grid;
+            place-items: center;
+            animation: loading-out 0.8s ease 1.4s forwards;
+        }
+
+        .loading-box {
+            text-align: center;
+            color: var(--cream);
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .loading-box .pixel-heart {
+            margin-bottom: 22px;
+            animation: pixel-heartbeat 0.7s steps(2, end) infinite;
+        }
+
+        .loading-bar {
+            width: 220px;
+            height: 18px;
+            padding: 3px;
+            margin-top: 18px;
+            border: 3px solid var(--red);
+            box-shadow: 0 0 0 3px #310814;
+        }
+
+        .loading-bar span {
+            display: block;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--red), var(--gold));
+            animation: loading-fill 1.2s steps(12, end) forwards;
+        }
+
+        @keyframes loading-fill {
+            to { width: 100%; }
+        }
+
+        @keyframes loading-out {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        /* ===== FUNDO ===== */
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--red);
+            opacity: 0;
+            box-shadow: 0 0 10px rgba(255, 47, 95, 0.6);
+            animation: float-pixel linear forwards;
+        }
+
+        @keyframes float-pixel {
+            0% { transform: translateY(110vh); opacity: 0; }
+            12% { opacity: 0.9; }
+            88% { opacity: 0.7; }
+            100% { transform: translateY(-12vh); opacity: 0; }
+        }
+
+        .custom-cursor,
+        .cursor-trail {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            display: none;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            body { cursor: none; }
+
+            .custom-cursor {
+                display: block;
+                width: 18px;
+                height: 18px;
+                background: var(--red);
+                box-shadow:
+                    0 0 0 4px var(--shadow),
+                    0 0 20px rgba(255, 47, 95, 0.8);
+                transform: translate(-50%, -50%);
+            }
+
+            .cursor-trail {
+                display: block;
+                width: 6px;
+                height: 6px;
+                background: var(--gold);
+                box-shadow: 0 0 10px var(--gold);
+                animation: trail-out 0.6s steps(6, end) forwards;
+            }
+
+            @keyframes trail-out {
+                to { opacity: 0; transform: scale(0); }
+            }
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            padding: 24px 0 34px;
+            animation: enter-top 0.8s steps(8, end) both;
+        }
+
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            color: var(--gold);
+            font-size: clamp(9px, 2vw, 12px);
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0 #3a2304;
+        }
+
+        .header h1 {
+            font-size: clamp(24px, 6vw, 64px);
+            color: var(--cream);
+            text-shadow:
+                4px 4px 0 var(--red-dark),
+                8px 8px 0 #250612,
+                0 0 18px rgba(255, 47, 95, 0.45);
+            line-height: 1.2;
+        }
+
+        .header p {
+            max-width: 740px;
+            margin: 22px auto 0;
+            color: var(--muted);
+            font-size: clamp(22px, 3vw, 32px);
+            line-height: 1.25;
+        }
+
+        /* ===== CARD ===== */
+        .love-card,
+        .special-message,
+        .photo-frame {
+            border: var(--pixel-border) solid var(--red);
+            box-shadow:
+                0 0 0 4px #310814,
+                0 18px 0 rgba(0, 0, 0, 0.32),
+                0 0 32px rgba(255, 47, 95, 0.17);
+        }
+
+        .love-card {
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(135deg, rgba(255,47,95,0.08), transparent 40%, rgba(255,209,102,0.06)),
+                var(--card);
+            padding: clamp(24px, 6vw, 56px);
+            margin: 18px 0 48px;
+            animation: enter-bottom 0.85s steps(8, end) 0.1s both;
+        }
+
+        .love-card::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 2px dashed rgba(255, 209, 102, 0.28);
+            pointer-events: none;
+        }
+
+        .love-card h2,
+        .special-message h3 {
+            position: relative;
+            z-index: 1;
+            font-size: clamp(16px, 3.8vw, 34px);
+            color: var(--gold);
+            text-align: center;
+            text-shadow:
+                3px 3px 0 #5a3507,
+                0 0 14px rgba(255, 209, 102, 0.35);
+            margin-bottom: 26px;
+        }
+
+        .love-message {
+            position: relative;
+            z-index: 1;
+            max-width: 860px;
+            margin: 0 auto;
+            color: var(--text);
+            text-align: center;
+            font-size: clamp(23px, 3vw, 34px);
+            line-height: 1.25;
+        }
+
+        .love-message p + p {
+            margin-top: 18px;
+        }
+
+        .highlight {
+            color: var(--pink);
+            text-shadow: 0 0 10px rgba(255, 122, 168, 0.45);
+        }
+
+        .surprise-btn {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            width: fit-content;
+            max-width: 100%;
+            margin: 36px auto 0;
+            padding: 18px 22px;
+            border: 4px solid var(--cream);
+            background: var(--red);
+            color: var(--cream);
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(10px, 2vw, 15px);
+            line-height: 1.4;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow:
+                0 7px 0 var(--red-dark),
+                0 0 0 4px #310814,
+                0 0 24px rgba(255, 47, 95, 0.45);
+            transition: transform 0.15s steps(2, end), box-shadow 0.15s steps(2, end);
+        }
+
+        .surprise-btn:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 10px 0 var(--red-dark),
+                0 0 0 4px #310814,
+                0 0 34px rgba(255, 209, 102, 0.55);
+        }
+
+        .surprise-btn:active {
+            transform: translateY(5px);
+            box-shadow:
+                0 2px 0 var(--red-dark),
+                0 0 0 4px #310814;
+        }
+
+        .special-message {
+            position: relative;
+            z-index: 1;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            margin-top: 0;
+            padding: 0 clamp(20px, 4vw, 40px);
+            background: var(--card-strong);
+            transform: translateY(24px);
+            transition: max-height 0.55s ease, opacity 0.45s ease, padding 0.45s ease, transform 0.45s ease;
+        }
+
+        .special-message.show {
+            max-height: 900px;
+            opacity: 1;
+            margin-top: 34px;
+            padding-top: clamp(24px, 4vw, 40px);
+            padding-bottom: clamp(24px, 4vw, 40px);
+            transform: translateY(0);
+        }
+
+        .special-message p {
+            max-width: 820px;
+            margin: 0 auto;
+            text-align: center;
+            color: var(--text);
+            line-height: 1.25;
+            font-size: clamp(23px, 3vw, 33px);
+        }
+
+        .special-message p + p {
+            margin-top: 18px;
+        }
+
+        /* ===== GALERIA ===== */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(10px, 2.5vw, 26px);
+            max-width: 900px;
+            margin: 0 auto 54px;
+        }
+
+        .photo-frame {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            background:
+                linear-gradient(135deg, rgba(255, 47, 95, 0.15), transparent),
+                #0d0d16;
+            padding: 8px;
+            animation: photo-pop 0.7s steps(7, end) both;
+        }
+
+        .photo-frame:nth-child(1) { animation-delay: 0.05s; }
+        .photo-frame:nth-child(2) { animation-delay: 0.12s; }
+        .photo-frame:nth-child(3) { animation-delay: 0.19s; }
+        .photo-frame:nth-child(4) { animation-delay: 0.26s; }
+        .photo-frame:nth-child(5) { animation-delay: 0.33s; }
+        .photo-frame:nth-child(6) { animation-delay: 0.40s; }
+
+        .photo-frame::after {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 2px solid rgba(255, 243, 215, 0.25);
+            pointer-events: none;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            image-rendering: auto;
+            filter: contrast(1.08) saturate(1.08) brightness(0.95);
+            transition: transform 0.25s steps(4, end), filter 0.25s steps(4, end);
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.05);
+            filter: contrast(1.16) saturate(1.18) brightness(1.08);
+        }
+
+        .fallback-photo {
+            height: 100%;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: var(--gold);
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(8px, 1.8vw, 13px);
+            line-height: 1.65;
+            padding: 10px;
+        }
+
+        .fallback-photo .pixel-heart {
+            margin: 0 auto 16px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            position: relative;
+            text-align: center;
+            color: var(--muted);
+            font-size: clamp(22px, 3vw, 32px);
+            line-height: 1.25;
+            padding: 34px 0 10px;
+        }
+
+        .footer::before {
+            content: "";
+            display: block;
+            width: min(460px, 80%);
+            height: 4px;
+            margin: 0 auto 24px;
+            background: repeating-linear-gradient(90deg, var(--red) 0 14px, var(--gold) 14px 28px);
+            box-shadow: 0 0 18px rgba(255, 47, 95, 0.35);
+        }
+
+        .footer p + p {
+            margin-top: 8px;
+        }
+
+        /* ===== JS EFFECTS ===== */
+        .pixel-burst {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10001;
+            animation: pixel-burst 1.45s steps(12, end) forwards;
+        }
+
+        @keyframes pixel-burst {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+            15% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform:
+                    translate(calc(-50% + var(--tx)), calc(-50% + var(--ty)))
+                    scale(1.15)
+                    rotate(var(--rot));
+            }
+        }
+
+        .love-toast {
+            position: fixed;
+            right: 16px;
+            top: 16px;
+            z-index: 10002;
+            max-width: min(360px, calc(100vw - 32px));
+            padding: 14px 16px;
+            border: 4px solid var(--cream);
+            background: var(--red-dark);
+            color: var(--cream);
+            font-family: 'Press Start 2P', monospace;
+            font-size: 11px;
+            line-height: 1.55;
+            box-shadow: 0 0 0 4px #310814, 0 10px 0 rgba(0,0,0,0.4);
+            animation: toast-in-out 4s steps(12, end) forwards;
+        }
+
+        @keyframes toast-in-out {
+            0% { opacity: 0; transform: translateX(120%); }
+            12%, 88% { opacity: 1; transform: translateX(0); }
+            100% { opacity: 0; transform: translateX(120%); }
+        }
+
+        .te-amo-main {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            z-index: 10003;
+            pointer-events: none;
+            color: var(--cream);
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(24px, 8vw, 78px);
+            line-height: 1.2;
+            text-align: center;
+            text-shadow:
+                5px 5px 0 var(--red-dark),
+                10px 10px 0 #260713,
+                0 0 28px rgba(255, 47, 95, 0.75);
+            animation: te-amo-main 2.6s steps(12, end) forwards;
+        }
+
+        @keyframes te-amo-main {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.25); }
+            18% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+            42% { transform: translate(-50%, -50%) scale(0.95); }
+            70% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -70%) scale(0.75); }
+        }
+
+        @keyframes enter-top {
+            from { opacity: 0; transform: translateY(-32px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes enter-bottom {
+            from { opacity: 0; transform: translateY(32px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes photo-pop {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 620px) {
+            :root { --pixel-border: 3px; }
+
+            body {
+                font-size: 22px;
+            }
+
+            .container {
+                width: min(100% - 20px, 1120px);
+                padding-top: 18px;
+            }
+
+            .photo-gallery {
+                gap: 9px;
+            }
+
+            .photo-frame {
+                padding: 5px;
+            }
+
+            .surprise-btn {
+                width: 100%;
+            }
+
+            .pixel-heart.big {
+                --s: 6px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loading-overlay" aria-hidden="true">
+        <div class="loading-box pixel-font">
+            <span class="pixel-heart big"></span>
+            <div>carregando amor...</div>
+            <div class="loading-bar"><span></span></div>
+        </div>
+    </div>
+
+    <div class="custom-cursor" aria-hidden="true"></div>
+    <div class="particles" aria-hidden="true"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="kicker pixel-font">
+                <span class="pixel-heart small gold"></span>
+                fase especial desbloqueada
+                <span class="pixel-heart small gold"></span>
+            </div>
+
+            <h1 class="pixel-font">Para <span class="girlfriend-name"></span></h1>
+
+            <p>
+                Uma cartinha em forma de site, feita só para guardar um pedacinho do quanto você é especial para mim.
+            </p>
+        </header>
+
+        <main class="love-card">
+            <h2 class="pixel-font">
+                <span class="pixel-heart small"></span>
+                meu melhor presente
+                <span class="pixel-heart small"></span>
+            </h2>
+
+            <div class="love-message">
+                <p>
+                    eu tentei transformar em palavras e codigos aquilo que nem sempre consigo falar do jeito certo:
+                    <span class="highlight">você faz meus dias ficarem mais leves, bonitos e felizes.</span>
+                </p>
+
+                <p>
+                    Gosto do seu jeito, do seu sorriso, da sua presença e até dos pequenos detalhes que talvez você nem perceba:
+                    Com você, até um dia comum parece virar uma memória boa
+                </p>
+
+                <p>
+                    Obrigado por existir na minha vida. Eu quero continuar te escolhendo nos dias fáceis, nos dias difíceis
+                    e em todos os capítulos que ainda vamos viver juntos.
+                </p>
+            </div>
+
+            <button class="surprise-btn" type="button" onclick="showSurprise()">
+                <span class="pixel-heart small gold"></span>
+                abrir surpresa
+                <span class="pixel-heart small gold"></span>
+            </button>
+
+            <section class="special-message" id="specialMessage" aria-live="polite">
+                <h3 class="pixel-font">Mensagem secreta</h3>
+
+                <p>
+                    Meu amor por você mora nos detalhes: na saudade quando você não está perto, na alegria quando recebo uma mensagem sua
+                    e na paz que eu sinto quando lembro que tenho você comigo.
+                </p>
+
+                <p>
+                    Quero que sempre se lembre: você é amada, admirada e muito importante para mim.
+                    Te amo, amo cada detalhe em você
+                </p>
+            </section>
+        </main>
+
+        <section class="photo-gallery" aria-label="Galeria de fotos especiais">
+            <div class="photo-frame">
+                <img src="img/1.jpeg" alt="Nossa foto especial 1" onerror="showFallbackPhoto(this, 1)">
+            </div>
+
+            <div class="photo-frame">
+                <img src="img/2.jpeg" alt="Nossa foto especial 2" onerror="showFallbackPhoto(this, 2)">
+            </div>
+
+            <div class="photo-frame">
+                <img src="img/3.jpeg" alt="Nossa foto especial 3" onerror="showFallbackPhoto(this, 3)">
+            </div>
+
+            <div class="photo-frame">
+                <img src="img/4.jpeg" alt="Nossa foto especial 4" onerror="showFallbackPhoto(this, 4)">
+            </div>
+
+            <div class="photo-frame">
+                <img src="img/5.jpeg" alt="Nossa foto especial 5" onerror="showFallbackPhoto(this, 5)">
+            </div>
+
+            <div class="photo-frame">
+                <img src="img/6.jpeg" alt="Nossa foto especial 6" onerror="showFallbackPhoto(this, 6)">
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>
+                Feito com
+                <span class="pixel-heart heart-beat"></span>
+                para <span class="girlfriend-name"></span>
+            </p>
+            <p>Feliz Dia dos Namorados, meu amor.</p>
+        </footer>
+    </div>
+
+    <script>
+        const girlfriendName = getComputedStyle(document.documentElement)
+            .getPropertyValue('--girlfriend-name')
+            .replaceAll('"', '')
+            .trim() || 'Luana';
+
+        const cursor = document.querySelector('.custom-cursor');
+        const particles = document.querySelector('.particles');
+
+        let lastTrail = 0;
+
+        window.addEventListener('mousemove', (event) => {
+            if (!cursor) return;
+
+            cursor.style.left = `${event.clientX}px`;
+            cursor.style.top = `${event.clientY}px`;
+
+            const now = Date.now();
+            if (now - lastTrail > 45 && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                lastTrail = now;
+                createCursorTrail(event.clientX, event.clientY);
+            }
+        });
+
+        function createCursorTrail(x, y) {
+            const trail = document.createElement('span');
+            trail.className = 'cursor-trail';
+            trail.style.left = `${x}px`;
+            trail.style.top = `${y}px`;
+            document.body.appendChild(trail);
+
+            setTimeout(() => trail.remove(), 650);
+        }
+
+        function createParticle() {
+            const particle = document.createElement('span');
+            particle.className = 'particle';
+
+            const size = Math.random() > 0.78 ? 6 : 4;
+            const colors = ['#ff2f5f', '#ff7aa8', '#ffd166', '#fff3d7'];
+
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.animationDuration = `${Math.random() * 4 + 5}s`;
+            particle.style.animationDelay = `${Math.random() * 0.8}s`;
+
+            particles.appendChild(particle);
+            setTimeout(() => particle.remove(), 9500);
+        }
+
+        setInterval(createParticle, 260);
+
+        function showFallbackPhoto(img, number) {
+            const frame = img.closest('.photo-frame');
+            frame.innerHTML = `
+                <div class="fallback-photo">
+                    <div>
+                        <span class="pixel-heart gold"></span>
+                        <br>
+                        FOTO ${number}<br>
+                        coloque em<br>
+                        img/${number}.jpeg
+                    </div>
+                </div>
+            `;
+        }
+
+        function showSurprise() {
+            const message = document.getElementById('specialMessage');
+            message.classList.add('show');
+            message.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            createHeartExplosion(window.innerWidth / 2, window.innerHeight / 2, 42);
+            createTeAmoAnimation();
+            showToast(`${girlfriendName}, você é minha fase favorita.`);
+
+            if (navigator.vibrate) {
+                navigator.vibrate([120, 70, 120]);
+            }
+        }
+
+        function createPixelHeart(x, y, options = {}) {
+            const heart = document.createElement('span');
+            heart.className = `pixel-heart pixel-burst ${options.gold ? 'gold' : ''}`;
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            heart.style.setProperty('--s', `${options.size || 5}px`);
+            heart.style.setProperty('--tx', `${options.tx || 0}px`);
+            heart.style.setProperty('--ty', `${options.ty || 0}px`);
+            heart.style.setProperty('--rot', `${options.rot || 0}deg`);
+
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1600);
+        }
+
+        function createHeartExplosion(originX, originY, amount = 28) {
+            for (let i = 0; i < amount; i++) {
+                setTimeout(() => {
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 220 + 55;
+
+                    createPixelHeart(originX, originY, {
+                        size: Math.random() > 0.55 ? 5 : 4,
+                        tx: Math.cos(angle) * distance,
+                        ty: Math.sin(angle) * distance,
+                        rot: Math.random() * 360,
+                        gold: Math.random() > 0.74
+                    });
+                }, i * 24);
+            }
+        }
+
+        function createTeAmoAnimation() {
+            const text = document.createElement('div');
+            text.className = 'te-amo-main';
+            text.innerHTML = `TE AMO<br>${girlfriendName.toUpperCase()}`;
+            document.body.appendChild(text);
+
+            setTimeout(() => text.remove(), 2700);
+
+            const phrases = [
+                'você é meu lugar favorito',
+                'meu coração é seu',
+                'obrigado por ser você',
+                'eu amo seu sorriso',
+                'com você tudo fica melhor'
+            ];
+
+            phrases.forEach((phrase, index) => {
+                setTimeout(() => {
+                    showToast(phrase);
+                }, 780 + index * 620);
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'love-toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => toast.remove(), 4100);
+        }
+
+        const romanticMessages = [
+            `${girlfriendName}, você deixa tudo mais bonito.`,
+            `Só passando para lembrar: eu te amo.`,
+            `Você é meu pensamento bom do dia.`,
+            `Meu sorriso favorito é o seu.`,
+            `Com você, o mundo fica menos pesado.`,
+            `Eu escolheria você de novo.`
+        ];
+
+        let notificationTimer = setInterval(() => {
+            const message = romanticMessages[Math.floor(Math.random() * romanticMessages.length)];
+            showToast(message);
+        }, 18000);
+
+        let clickCount = 0;
+        let clickTimer = null;
+
+        document.addEventListener('click', (event) => {
+            createHeartExplosion(event.clientX, event.clientY, 8);
+
+            clickCount++;
+            clearTimeout(clickTimer);
+
+            if (clickCount >= 3) {
+                clickCount = 0;
+                showToast('modo amor pixel ativado!');
+                createHeartExplosion(window.innerWidth / 2, window.innerHeight / 2, 32);
+            } else {
+                clickTimer = setTimeout(() => clickCount = 0, 800);
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            for (let i = 0; i < 18; i++) {
+                setTimeout(createParticle, i * 120);
+            }
+
+            setTimeout(() => {
+                showToast(`Bem-vinda, ${girlfriendName}.`);
+            }, 2200);
+        });
+
+        console.log('♥ Site pixel art para Luana carregado com sucesso.');
+    </script>
+</body>
+</html>
